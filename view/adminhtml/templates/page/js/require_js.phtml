@@ -10,6 +10,19 @@ $alpineJsPath = $block->getData('alpinejs_path');
 ?>
 <?php if ($alpineJsPath): ?>
    <script src="<?php echo $block->getViewFileUrl($alpineJsPath); ?>"></script>
+<?php
+// Product widget previews in the Page Builder stage contain Hyvä product list items, whose x-data
+// functions are only output on the storefront. Define no-op fallbacks so Alpine does not throw.
+$alpineFallbackScript = '
+    window.initProductItemImage = window.initProductItemImage || function () {
+        return { updateImage: function () {} };
+    };
+    window.initPriceBox = window.initPriceBox || function () {
+        return { updatePrice: function () {} };
+    };';
+
+echo /* @noEscape */ $secureRenderer->renderTag('script', [], $alpineFallbackScript, false);
+?>
 <?php endif; ?>
 
 <?php
